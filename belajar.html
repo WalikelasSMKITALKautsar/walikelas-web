@@ -192,6 +192,25 @@ textarea{min-height:90px;resize:vertical;line-height:1.5;margin-top:10px}textare
 .pbh .o img{display:block;max-width:100%;max-height:150px;border-radius:8px;margin-top:4px}
 .pbh .pb{margin-top:10px;background:#F3EFFF;color:#2E2390;border-radius:12px;padding:10px 12px;font-size:13.5px;line-height:1.55}.pbh .pb b{display:block;font-size:12px;letter-spacing:.3px;text-transform:uppercase;margin-bottom:3px}
 .pbh .ua{margin-top:8px;background:#F7F9FD;border-radius:12px;padding:10px 12px;font-size:14px;line-height:1.5;white-space:pre-wrap}
+:root{--rl1:var(--c1);--rl2:var(--c2);--rl3:#F1EEFF}
+.rl{position:fixed;inset:0;z-index:9000;background:linear-gradient(160deg,var(--rl1),var(--rl2));display:flex;align-items:flex-start;justify-content:center;overflow-y:auto;padding:28px 16px 40px;box-sizing:border-box;transition:opacity .35s}.rl.out{opacity:0}
+.rl::before,.rl::after{content:"";position:fixed;border-radius:50%;pointer-events:none}.rl::before{width:340px;height:340px;right:-120px;top:-110px;background:rgba(255,255,255,.12)}.rl::after{width:240px;height:240px;left:-90px;bottom:-70px;background:rgba(255,255,255,.08)}
+.rl-c{position:relative;z-index:1;width:100%;max-width:440px;background:#fff;border-radius:24px;padding:22px 18px 18px;box-shadow:0 30px 60px -30px rgba(0,0,0,.55);animation:rlIn .5s cubic-bezier(.2,1.2,.4,1) both;box-sizing:border-box}
+@keyframes rlIn{from{opacity:0;transform:translateY(26px) scale(.97)}to{opacity:1;transform:none}}
+.rl-ic{width:58px;height:58px;border-radius:18px;background:linear-gradient(135deg,var(--rl1),var(--rl2));color:#fff;display:grid;place-items:center;font-size:27px;margin-bottom:12px}
+.rl h2{margin:0;font-size:21px;color:#14122B}.rl p{margin:5px 0 0;color:#5D5A78;font-size:13.5px;line-height:1.5}
+.rl-jd{display:inline-block;margin-top:10px;background:var(--rl3);border-radius:99px;padding:5px 11px;font-size:12px;font-weight:800;color:var(--rl1)}
+.rl-l{display:block;margin:16px 0 8px;font-size:12.5px;font-weight:800;color:#3A4258}
+.rl-k{display:flex;flex-wrap:wrap;gap:8px}.rl-k button{border:1.5px solid #E3E7EF;background:#fff;border-radius:12px;padding:10px 14px;font-weight:800;font-size:14px;color:#14122B;cursor:pointer;font-family:inherit}.rl-k button.on{background:var(--rl1);border-color:var(--rl1);color:#fff}
+.rl-q{width:100%;padding:11px 13px;border:1.5px solid #E3E7EF;border-radius:12px;font-size:14.5px;outline:none;box-sizing:border-box;font-family:inherit}.rl-q:focus{border-color:var(--rl1)}
+.rl-n{margin-top:8px;max-height:42vh;overflow-y:auto;border:1.5px solid #EEF0F5;border-radius:14px}
+.rl-n button{display:flex;align-items:center;gap:10px;width:100%;border:0;border-bottom:1px solid #F1F3F7;background:#fff;padding:10px 12px;text-align:left;font-size:14px;font-weight:700;color:#14122B;cursor:pointer;font-family:inherit}.rl-n button:last-child{border-bottom:0}
+.rl-n button i,.rl-me i{flex:none;width:32px;height:32px;border-radius:50%;background:var(--rl3);color:var(--rl1);display:grid;place-items:center;font-style:normal;font-size:12px;font-weight:800}
+.rl-n button.on{background:var(--rl3)}.rl-n button.on i{background:var(--rl1);color:#fff}.rl-n button.on::after{content:"✓";margin-left:auto;color:var(--rl1);font-weight:900}
+.rl-x{padding:18px;text-align:center;color:#8A90A2;font-size:13px}
+.rl-go{display:block;width:100%;margin-top:14px;padding:15px;border:0;border-radius:15px;background:linear-gradient(135deg,var(--rl1),var(--rl2));color:#fff;font-size:15.5px;font-weight:800;cursor:pointer;font-family:inherit}.rl-go:disabled{opacity:.4;cursor:default}
+.rl-ft{margin-top:10px;text-align:center;font-size:11.5px;color:#8A90A2}
+.rl-me{display:flex;align-items:center;gap:10px;background:var(--rl3);border-radius:14px;padding:9px 12px;margin:12px 0 0}.rl-me div{min-width:0}.rl-me b{display:block;font-size:14px;color:#14122B;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rl-me small{display:block;font-size:11.5px;color:#5D5A78}.rl-me a{margin-left:auto;font-size:12.5px;font-weight:800;color:var(--rl1);cursor:pointer;white-space:nowrap;flex:none}
 </style>
 </head>
 <body>
@@ -216,6 +235,32 @@ textarea{min-height:90px;resize:vertical;line-height:1.5;margin-top:10px}textare
   G("ov").onclick=function(ev){if(ev.target===G("ov"))tutup()};G("lb").onclick=function(){G("lb").className="lb"};
   function lokal(){try{return JSON.parse(localStorage.getItem(LK)||"{}")}catch(x){return{}}}function simpanL(o){try{localStorage.setItem(LK,JSON.stringify(o))}catch(x){}}
   var ST=lokal();ME=ST.me||null;
+  /* LOGIN SISWA: kelas + nama dari daftar, tersimpan untuk ujian dan kisi-kisi berikutnya */
+  var RL={k:"rt_login_siswa",
+    get:function(){try{return JSON.parse(localStorage.getItem(this.k)||"null")}catch(x){return null}},
+    set:function(o){try{o.t=Date.now();localStorage.setItem(this.k,JSON.stringify(o))}catch(x){}},
+    keluar:function(){try{localStorage.removeItem(this.k)}catch(x){}},
+    n:function(t){return String(t||"").toLowerCase().replace(/\s+/g," ").trim()},
+    esc:function(t){return String(t==null?"":t).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})},
+    ini:function(K){var L=this.get(),self=this;if(!L||!K||!K.length)return null;
+      for(var i=0;i<K.length;i++){var k=K[i];if(k.id!==L.kid&&self.n(k.nama)!==self.n(L.kelas))continue;var S=k.siswa||[];
+        var w=S.filter(function(x){return x.id===L.sid})[0]||S.filter(function(x){return self.n(x.name)===self.n(L.nama)})[0];if(w)return{kid:k.id,kelas:k.nama,sid:w.id,nama:w.name}}return null},
+    ins:function(t){var p=String(t||"").trim().split(/\s+/);return(((p[0]||"").charAt(0))+((p[1]||"").charAt(0))).toUpperCase()},
+    chip:function(me,ganti){return'<div class="rl-me"><i>'+this.ins(me.nama)+'</i><div><b>'+this.esc(me.nama)+'</b><small>Masuk · '+this.esc(me.kelas)+'</small></div>'+(ganti===false?'':'<a data-rl-out>Ganti akun</a>')+'</div>'},
+    gerbang:function(K,judul,cb){K=(K||[]).filter(function(k){return k&&(k.siswa||[]).length});if(!K.length){cb(null);return}var me=this.ini(K);if(me){cb(me);return}
+      var self=this,esc=this.esc,el=document.createElement("div"),kid=K.length===1?K[0].id:"",sid="";el.className="rl";document.body.appendChild(el);var ovf=document.body.style.overflow;document.body.style.overflow="hidden";
+      function kls(){return K.filter(function(x){return x.id===kid})[0]}
+      function gambar(){var k=kls(),S=k?k.siswa:[];sid="";
+        el.innerHTML='<div class="rl-c"><div class="rl-ic">🔐</div><h2>Masuk dulu, ya</h2><p>Pilih kelas lalu ketuk namamu. Login tersimpan di perangkat ini untuk ujian dan kisi-kisi berikutnya.</p>'+(judul?'<span class="rl-jd">'+esc(judul)+'</span>':'')+
+          '<span class="rl-l">Kelas</span><div class="rl-k">'+K.map(function(x){return'<button data-rk="'+esc(x.id)+'" class="'+(x.id===kid?"on":"")+'">'+esc(x.nama)+'</button>'}).join("")+'</div>'+
+          (k?'<span class="rl-l">Nama ('+S.length+' siswa)</span><input class="rl-q" id="rlQ" placeholder="Cari namamu" autocomplete="off"><div class="rl-n" id="rlN">'+S.map(function(w){return'<button data-rs="'+esc(w.id)+'" data-rn="'+esc(self.n(w.name))+'" data-nm="'+esc(w.name)+'"><i>'+self.ins(w.name)+'</i>'+esc(w.name)+'</button>'}).join("")+'<div class="rl-x" id="rlX" style="display:none">Nama tidak ditemukan. Hubungi gurumu.</div></div>':'<p style="margin-top:10px;font-size:12.5px">Ketuk kelasmu untuk melihat daftar nama.</p>')+
+          '<button class="rl-go" id="rlGo" disabled>Masuk</button><div class="rl-ft">Masuk hanya dengan namamu sendiri.</div></div>';
+        [].forEach.call(el.querySelectorAll("[data-rk]"),function(b){b.onclick=function(){kid=b.getAttribute("data-rk");gambar()}});
+        var q=el.querySelector("#rlQ");if(q)q.oninput=function(){var v=self.n(q.value),ada=0;[].forEach.call(el.querySelectorAll("[data-rs]"),function(b){var t=!v||b.getAttribute("data-rn").indexOf(v)>=0;b.style.display=t?"":"none";if(t)ada++});el.querySelector("#rlX").style.display=ada?"none":"block"};
+        [].forEach.call(el.querySelectorAll("[data-rs]"),function(b){b.onclick=function(){sid=b.getAttribute("data-rs");[].forEach.call(el.querySelectorAll("[data-rs]"),function(x){x.classList.toggle("on",x===b)});var g=el.querySelector("#rlGo");g.disabled=false;g.textContent="Masuk sebagai "+b.getAttribute("data-nm")}});
+        el.querySelector("#rlGo").onclick=function(){var k=kls(),w=k&&k.siswa.filter(function(x){return x.id===sid})[0];if(!w)return;var m={kid:k.id,kelas:k.nama,sid:w.id,nama:w.name};self.set(m);el.classList.add("out");setTimeout(function(){el.remove();document.body.style.overflow=ovf;cb(m)},330)}}
+      gambar()}};
+  document.addEventListener("click",function(ev){var a=ev.target.closest&&ev.target.closest("[data-rl-out]");if(!a)return;ev.preventDefault();if(!confirm("Keluar dan masuk dengan nama lain?"))return;RL.keluar();location.reload()});
   function gagal(m){G("app").innerHTML='<div class="ld"><div class="cd"><b style="display:block;font-size:17px;color:#14122B;margin-bottom:6px">Halaman belum bisa dibuka</b>'+e(m)+'</div></div>'}
   if(!s||!ID){gagal("Link tidak lengkap. Minta link terbaru kepada guru.");return}
   function ring(p){var R=70,C=2*Math.PI*R;return'<svg width="170" height="170" viewBox="0 0 170 170"><circle cx="85" cy="85" r="'+R+'" stroke="#EEEBFF" stroke-width="14" fill="none"/><circle cx="85" cy="85" r="'+R+'" stroke="url(#gr)" stroke-width="14" fill="none" stroke-linecap="round" stroke-dasharray="'+C+'" stroke-dashoffset="'+C+'" transform="rotate(-90 85 85)" style="transition:stroke-dashoffset 1.2s cubic-bezier(.2,.9,.3,1)" data-to="'+(C*(1-p/100))+'"/><defs><linearGradient id="gr"><stop offset="0" stop-color="#FFB703"/><stop offset="1" stop-color="#7B5CFF"/></linearGradient></defs></svg><b>'+p+'</b>'}
@@ -271,7 +316,7 @@ textarea{min-height:90px;resize:vertical;line-height:1.5;margin-top:10px}textare
     function layar(h){el.innerHTML=bg+'<div class="it-c">'+h+'</div>'}
     function selesaiIntro(){bunyi("ok");el.classList.add("keluar");setTimeout(function(){el.remove();document.body.style.overflow="";selesai()},650)}
     var LT=d.jenis==="latihan";
-    function sambut(){var nm=ME?ME.nama.split(" ")[0]:"";
+    function sambut(){var nm=ME?String(ME.nama).split(" ")[0].toLowerCase().replace(/^./,function(c){return c.toUpperCase()}):"";
       if(LT){layar('<div class="it-mas">'+MASKOT+'<div class="it-bub">Halo'+(nm?" "+e(nm):"")+'! 👋</div></div><div class="it-p">🏆 Latihan Soal'+(d.mapel?" · "+e(d.mapel):"")+'</div><h1 class="it-h" id="ith"></h1><p class="it-s" id="its">'+e(d.judul)+'</p>'+(d.guru?'<p class="it-g">bersama '+e(d.guru)+'</p>':'')+'<button class="btn it-b" id="it1">Mulai Persiapan ✨</button><button class="it-sk" id="itS">Lewati</button>');
         setTimeout(function(){ketik(G("ith"),"Siap hadapi "+(d.ujian||"ujian")+"?",function(){var s=G("its");if(s)s.classList.add("on");var b=G("it1");if(b)b.classList.add("on")})},700);
         G("it1").onclick=function(){bunyi("tik");petunjuk()};G("itS").onclick=selesaiIntro;return}
@@ -441,7 +486,7 @@ textarea{min-height:90px;resize:vertical;line-height:1.5;margin-top:10px}textare
   function latihan(){var d=D,P=d.paket.filter(function(p){return p.soal.length}),tot=P.reduce(function(a,p){return a+p.soal.length},0),best=ST.best||{};
     var h='<div class="hero" style="background:linear-gradient(135deg,#E85D04,#C9184A 55%,#7B2CBF)"><span class="bl a" style="background:#FFD166"></span><span class="bl b"></span><span class="bl c" style="background:#80FFDB"></span>'+
       '<div class="in"><span class="pill">🏆 Latihan Soal &amp; Kisi-kisi</span><h1>'+e(d.judul)+'</h1><p>'+e([d.mapel,d.kelasNama,d.ujian?("Persiapan "+d.ujian):""].filter(Boolean).join(" · "))+'</p>'+
-      '<div class="chips"><span>📦 '+P.length+' paket</span><span>❓ '+tot+' soal</span>'+(d.kisiBuku&&d.kisiBuku.length?'<span>🧭 Kisi-kisi '+d.kisiBuku.length+' hal</span>':d.kisi.length?'<span>🧭 '+d.kisi.length+' indikator</span>':'')+(d.guru?'<span>👩‍🏫 '+e(d.guru)+'</span>':'')+'</div></div></div><div class="w">';
+      '<div class="chips"><span>📦 '+P.length+' paket</span><span>❓ '+tot+' soal</span>'+(d.kisiBuku&&d.kisiBuku.length?'<span>🧭 Kisi-kisi '+d.kisiBuku.length+' hal</span>':d.kisi.length?'<span>🧭 '+d.kisi.length+' indikator</span>':'')+(d.guru?'<span>👩‍🏫 '+e(d.guru)+'</span>':'')+'</div></div></div><div class="w">'+(ME&&RL.ini(d.kelas)?'<div class="sec" style="margin-bottom:0">'+RL.chip(ME)+'</div>':'');
     if(d.info)h+='<div class="sec"><div class="cd rv">'+'<div class="tx" style="margin-top:0">'+teks(d.info)+'</div></div></div>';
     if(d.kisiBuku&&d.kisiBuku.length)h+=bukuHtml(d,{pre:"ks",hal:d.kisiBuku,sec:"kisiBk",ikon:"🧭",judul:"Kisi-kisi Ujian"});
     if(d.kisi.length)h+='<div class="sec" id="kisi"><div class="st"><i>🧭</i>Kisi-kisi Ujian</div><div class="cd rv"><div class="kk">'+d.kisi.map(function(k,i){return'<div class="kki"><span class="n">'+(i+1)+'</span><div><b>'+e(k.ind||k.kd||"-")+'</b>'+(k.materi?'<div class="m">Materi: '+e(k.materi)+'</div>':'')+(k.kd&&k.ind?'<div class="m">Kompetensi: '+e(k.kd)+'</div>':'')+'<div class="t">'+(k.level?'<span class="l">'+e(k.level)+'</span>':'')+(k.bentuk?'<span class="b">'+e(k.bentuk)+'</span>':'')+(k.no?'<span>No. '+e(k.no)+'</span>':'')+'</div></div></div>'}).join("")+'</div></div></div>';
@@ -498,7 +543,7 @@ textarea{min-height:90px;resize:vertical;line-height:1.5;margin-top:10px}textare
     if(!r.ok){gagal(r.pesan==="Kunci salah"?"Server belum diperbarui. Guru perlu memasang versi baru Apps Script (kode: V6).":r.pesan||"Halaman tidak ditemukan.");return}
     D=r.data;D.kelas=D.kelas||[];
     if(D.warna&&/^#[0-9A-Fa-f]{6}$/.test(D.warna[0]||"")){document.documentElement.style.setProperty("--c1",D.warna[0]);document.documentElement.style.setProperty("--c2",D.warna[1]||D.warna[0])}
-    if(D.jenis==="latihan"){D.paket=D.paket||[];D.kisi=D.kisi||[];D.kisiBuku=D.kisiBuku||[];if(D.sambut!==false&&!/[?&]tanpa=1/.test(location.search))intro(latihan);else latihan()}else{D.tujuan=D.tujuan||[];D.bagian=D.bagian||[];D.media=D.media||[];D.soal=D.soal||[];D.lkpd=D.lkpd||{tugas:[]};D.lkpd.tugas=D.lkpd.tugas||[];D.lkpd.buku=D.lkpd.buku||[];D.buku=D.buku||[];if(D.sambut!==false&&!/[?&]tanpa=1/.test(location.search))intro(materi);else materi()}
+    if(D.jenis==="latihan"){D.paket=D.paket||[];D.kisi=D.kisi||[];D.kisiBuku=D.kisiBuku||[];G("app").innerHTML='<div class="ld"><p>Masuk dulu untuk membuka kisi-kisi.</p></div>';RL.gerbang(D.kelas,D.judul,function(m){if(m){ME={sid:m.sid,nama:m.nama,kelas:m.kelas};ST.me=ME;simpanL(ST)}if(D.sambut!==false&&!/[?&]tanpa=1/.test(location.search))intro(latihan);else latihan()})}else{var m0=RL.ini(D.kelas);if(m0){ME={sid:m0.sid,nama:m0.nama,kelas:m0.kelas};ST.me=ME;simpanL(ST)}D.tujuan=D.tujuan||[];D.bagian=D.bagian||[];D.media=D.media||[];D.soal=D.soal||[];D.lkpd=D.lkpd||{tugas:[]};D.lkpd.tugas=D.lkpd.tugas||[];D.lkpd.buku=D.lkpd.buku||[];D.buku=D.buku||[];if(D.sambut!==false&&!/[?&]tanpa=1/.test(location.search))intro(materi);else materi()}
   }).catch(function(x){gagal(x==="akses"?"Server belum dibuka untuk umum (kode: A1).":"Tidak dapat terhubung ke server. Periksa koneksi internet lalu muat ulang halaman.")});
 })();
 </script>
